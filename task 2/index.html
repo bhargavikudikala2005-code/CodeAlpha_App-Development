@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fitness Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Fitness Tracker</h1>
+
+<div class="container">
+
+<h2>Log Activity</h2>
+
+<input type="number" id="steps" placeholder="Steps">
+<input type="text" id="exercise" placeholder="Exercise Type">
+<input type="number" id="time" placeholder="Workout Time (minutes)">
+<input type="number" id="calories" placeholder="Calories Burned">
+
+<button onclick="addActivity()">Add Activity</button>
+
+</div>
+
+
+<div class="dashboard">
+
+<h2>Today's Progress</h2>
+
+<p>Steps</p>
+<div class="progress">
+<div id="stepsBar"></div>
+</div>
+
+<p>Calories Burned</p>
+<div class="progress">
+<div id="caloriesBar"></div>
+</div>
+
+</div>
+
+<h2>Activity Log</h2>
+<ul id="activityList"></ul>
+
+<script src="script.js"></script>
+
+</body>
+</html>
