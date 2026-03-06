@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Flashcard Quiz App</title>
+<style>
+body{
+font-family: Arial;
+background:rgb(250, 166, 250);
+text-align:center;
+}
+
+.container{
+width:600px;
+margin:auto;
+margin-top:80px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+.card{
+font-size:20px;
+margin:20px 0;
+min-height:60px;
+}
+
+button{
+padding:10px 15px;
+margin:5px;
+border:none;
+background:#d955e8;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#af1bb7;
+}
+
+input{
+width:90%;
+padding:8px;
+margin:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Flashcard Quiz</h2>
+
+<div class="card" id="question"></div>
+<div class="card" id="answer" style="display:none;"></div>
+
+<button onclick="showAnswer()">Show Answer</button>
+<br>
+
+<button onclick="prevCard()">Previous</button>
+<button onclick="nextCard()">Next</button>
+
+<hr>
+
+<h3>Add / Edit Flashcard</h3>
+
+<input type="text" id="newQuestion" placeholder="Enter Question">
+<input type="text" id="newAnswer" placeholder="Enter Answer">
+
+<br>
+
+<button onclick="addCard()">Add</button>
+<button onclick="editCard()">Edit</button>
+<button onclick="deleteCard()">Delete</button>
+
+</div>
+
+<script>
+
+let cards = [
+{question:"What is CPU?", answer:"Central Processing Unit"},
+{question:"What is HTML?", answer:"HyperText Markup Language"},
+{question:"What is CSS?", answer:"Style sheet language"}
+];
+
+let current = 0;
+
+function displayCard(){
+document.getElementById("question").innerText = cards[current].question;
+document.getElementById("answer").innerText = cards[current].answer;
+document.getElementById("answer").style.display = "none";
+}
+
+function showAnswer(){
+document.getElementById("answer").style.display = "block";
+}
+
+function nextCard(){
+if(current < cards.length-1){
+current++;
+displayCard();
+}
+}
+
+function prevCard(){
+if(current > 0){
+current--;
+displayCard();
+}
+}
+
+function addCard(){
+let q = document.getElementById("newQuestion").value;
+let a = document.getElementById("newAnswer").value;
+
+if(q && a){
+cards.push({question:q, answer:a});
+document.getElementById("newQuestion").value="";
+document.getElementById("newAnswer").value="";
+alert("Flashcard Added");
+}
+}
+
+function editCard(){
+let q = document.getElementById("newQuestion").value;
+let a = document.getElementById("newAnswer").value;
+
+if(q && a){
+cards[current]={question:q, answer:a};
+displayCard();
+alert("Flashcard Updated");
+}
+}
+
+function deleteCard(){
+cards.splice(current,1);
+
+if(current>0){
+current--;
+}
+
+displayCard();
+}
+
+displayCard();
+
+</script>
+
+</body>
+</html>
